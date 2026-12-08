@@ -1,0 +1,2 @@
+const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting){target.classList.add(target.matches(".process")?"active":"entered");observer.unobserve(target)}}));
+document.querySelectorAll("h1,h2,h3,.card,.node,.process li,.process,.homeglass,.topicgrid button,.wordmark,video,form,.work>img,.kicker,.social,figcaption,.strip").forEach(el=>{if(el.matches("li,.card,.topicgrid button"))el.style.setProperty("--delay",Array.from(el.parentElement.children).indexOf(el)*45+"ms");observer.observe(el)});
